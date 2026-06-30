@@ -1,0 +1,6 @@
+{
+  "name": "Nova Tasks",
+  "description": "A high-end, glassmorphic task management dashboard with drag-and-drop functionality.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
