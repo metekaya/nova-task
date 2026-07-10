@@ -6,6 +6,10 @@
 import { BrowserRouter as Router, Routes, Route } from 'react-router-dom';
 import { Layout } from './components/layout/Layout';
 import { Dashboard } from './pages/Dashboard';
+import { ReportsPage } from './pages/ReportsPage';
+import { SettingsPage } from './pages/SettingsPage';
+import { TasksPage } from './pages/TasksPage';
+import { TeamPage } from './pages/TeamPage';
 
 export default function App() {
   return (
@@ -13,10 +17,10 @@ export default function App() {
       <Routes>
         <Route path="/" element={<Layout />}>
           <Route index element={<Dashboard />} />
-          {/* Add more routes here as needed */}
-          <Route path="tasks" element={<div className="text-white p-8">Tasks Page (Coming Soon)</div>} />
-          <Route path="team" element={<div className="text-white p-8">Team Page (Coming Soon)</div>} />
-          <Route path="settings" element={<div className="text-white p-8">Settings Page (Coming Soon)</div>} />
+          <Route path="tasks" element={<TasksPage />} />
+          <Route path="team" element={<TeamPage />} />
+          <Route path="reports" element={<ReportsPage />} />
+          <Route path="settings" element={<SettingsPage />} />
         </Route>
       </Routes>
     </Router>

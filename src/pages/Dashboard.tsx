@@ -1,10 +1,17 @@
 import { Board } from '../components/board/Board';
-import { Filter, SlidersHorizontal, Plus } from 'lucide-react';
+import { StatCard } from '../components/common/StatCard';
+import { ProjectHealthPanel } from '../components/projects/ProjectHealthPanel';
+import { SprintProgress } from '../components/projects/SprintProgress';
+import { useDashboardMetrics } from '../hooks/useDashboardMetrics';
+import { mockProjects, mockSprints, mockTasks, mockUsers } from '../mockData';
+import { CheckCircle2, Clock3, Filter, FolderKanban, Plus, ShieldAlert, SlidersHorizontal } from 'lucide-react';
 import { motion } from 'motion/react';
 
 export function Dashboard() {
+  const metrics = useDashboardMetrics(mockTasks, mockProjects, mockUsers);
+
   return (
-    <div className="h-full flex flex-col pt-4">
+    <div className="flex h-full flex-col pt-4">
       <motion.div 
         initial={{ opacity: 0, y: -20 }}
         animate={{ opacity: 1, y: 0 }}
@@ -40,14 +47,26 @@ export function Dashboard() {
         </div>
       </motion.div>
 
+      <div className="mb-6 grid gap-4 md:grid-cols-2 xl:grid-cols-4">
+        <StatCard title="Completion" value={`${metrics.completionRate}%`} detail={`${metrics.completedTasks}/${metrics.totalTasks} tasks closed`} icon={CheckCircle2} tone="teal" />
+        <StatCard title="Overdue" value={metrics.overdueTasks} detail="Needs triage today" icon={ShieldAlert} tone="rose" />
+        <StatCard title="Upcoming" value={metrics.upcomingTasks} detail="Due in the next week" icon={Clock3} tone="amber" />
+        <StatCard title="Projects" value={metrics.activeProjects} detail={`${metrics.overloadedUsers} overloaded teammate(s)`} icon={FolderKanban} tone="violet" />
+      </div>
+
       <motion.div 
         initial={{ opacity: 0, scale: 0.98 }}
         animate={{ opacity: 1, scale: 1 }}
         transition={{ duration: 0.5, delay: 0.2 }}
-        className="flex-1 overflow-hidden"
+        className="min-h-[560px] flex-1 overflow-hidden"
       >
         <Board />
       </motion.div>
+
+      <div className="mt-8 grid gap-6 xl:grid-cols-[minmax(0,1fr)_420px]">
+        <ProjectHealthPanel projects={mockProjects} tasks={mockTasks} />
+        <SprintProgress sprints={mockSprints} tasks={mockTasks} />
+      </div>
     </div>
   );
 }

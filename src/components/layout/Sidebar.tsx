@@ -1,11 +1,12 @@
 import { cn } from '../../lib/utils';
-import { Home, CheckSquare, Users, Settings, LogOut, Bell, Search, Hexagon } from 'lucide-react';
+import { Home, CheckSquare, Users, Settings, LogOut, Hexagon, BarChart3 } from 'lucide-react';
 import { NavLink } from 'react-router-dom';
 
 const navItems = [
   { icon: Home, label: 'Dashboard', path: '/' },
   { icon: CheckSquare, label: 'Tasks', path: '/tasks' },
   { icon: Users, label: 'Team', path: '/team' },
+  { icon: BarChart3, label: 'Reports', path: '/reports' },
 ];
 
 const bottomItems = [

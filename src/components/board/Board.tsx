@@ -17,6 +17,8 @@ import { TaskCard } from './TaskCard';
 import { Column as ColumnType, Task } from '../../types';
 import { mockColumns, mockTasks } from '../../mockData';
 import { createPortal } from 'react-dom';
+import { groupTasksByColumn } from '../../domain/taskSelectors';
+import { moveTaskToColumn, reorderTask } from '../../domain/workflow';
 
 const pointerSensorOptions = {
   activationConstraint: {
@@ -37,16 +39,7 @@ export function Board() {
   const columnsId = useMemo(() => columns.map((col) => col.id), [columns]);
 
   const tasksByColumn = useMemo(() => {
-    const acc: Record<string, Task[]> = {};
-    columns.forEach((col) => {
-      acc[col.id] = [];
-    });
-    tasks.forEach((task) => {
-      if (acc[task.columnId]) {
-        acc[task.columnId].push(task);
-      }
-    });
-    return acc;
+    return groupTasksByColumn(tasks, columnsId);
   }, [columns, tasks]);
 
   const sensors = useSensors(
@@ -84,26 +77,14 @@ export function Board() {
     // Task over Task
     if (isActiveTask && isOverTask) {
       setTasks((tasks) => {
-        const activeIndex = tasks.findIndex((t) => t.id === activeId);
-        const overIndex = tasks.findIndex((t) => t.id === overId);
-
-        if (tasks[activeIndex].columnId !== tasks[overIndex].columnId) {
-          const newTasks = [...tasks];
-          newTasks[activeIndex].columnId = tasks[overIndex].columnId;
-          return arrayMove(newTasks, activeIndex, overIndex);
-        }
-
-        return arrayMove(tasks, activeIndex, overIndex);
+        return reorderTask(tasks, activeId, overId, arrayMove);
       });
     }
 
     // Task over Column
     if (isActiveTask && isOverColumn) {
       setTasks((tasks) => {
-        const activeIndex = tasks.findIndex((t) => t.id === activeId);
-        const newTasks = [...tasks];
-        newTasks[activeIndex].columnId = overId;
-        return arrayMove(newTasks, activeIndex, activeIndex); // Keep it at same array position, just change column
+        return moveTaskToColumn(tasks, activeId, overId);
       });
     }
   }

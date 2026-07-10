@@ -1,6 +1,11 @@
 import { Bell, Search } from 'lucide-react';
+import { CommandPalette } from '../common/CommandPalette';
+import { useCommandPalette } from '../../hooks/useCommandPalette';
+import { mockProjects, mockTasks, mockUsers } from '../../mockData';
 
 export function Header() {
+  const palette = useCommandPalette(mockTasks, mockProjects, mockUsers);
+
   return (
     <header className="h-20 w-full flex items-center justify-between px-10 border-b border-white/5 z-40">
       <div className="flex-1 max-w-xl">
@@ -10,6 +15,9 @@ export function Header() {
           </div>
           <input
             type="text"
+            value=""
+            onFocus={palette.openPalette}
+            onChange={() => palette.openPalette()}
             className="block w-full lg:w-64 pl-11 pr-4 py-2 bg-white/5 border border-white/10 rounded-full text-sm text-slate-200 placeholder-slate-500 focus:outline-none focus:border-[#8B5CF6]/50 transition-all backdrop-blur-md shadow-sm"
             placeholder="Search task..."
           />
@@ -34,6 +42,13 @@ export function Header() {
           />
         </div>
       </div>
+      <CommandPalette
+        open={palette.open}
+        query={palette.query}
+        results={palette.results}
+        onQueryChange={palette.setQuery}
+        onClose={palette.closePalette}
+      />
     </header>
   );
 }
