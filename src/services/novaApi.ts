@@ -1,9 +1,14 @@
 import {
   mockActivity,
+  mockAuditLog,
   mockAutomationRules,
   mockColumns,
   mockIntegrations,
+  mockNotifications,
+  mockPermissionPolicies,
   mockProjects,
+  mockRoadmapItems,
+  mockSavedViews,
   mockSprints,
   mockTasks,
   mockUsers,
@@ -41,6 +46,18 @@ export const novaApi = {
     return delay(taskId ? mockActivity.filter((event) => String(event.taskId) === String(taskId)) : mockActivity);
   },
 
+  async listNotifications(userId: string) {
+    return delay(mockNotifications.filter((notification) => notification.userId === userId));
+  },
+
+  async listRoadmap() {
+    return delay(mockRoadmapItems);
+  },
+
+  async listAuditLog() {
+    return delay(mockAuditLog);
+  },
+
   async saveTaskPatch(taskId: string | number, patch: Partial<Task>) {
     const task = mockTasks.find((item) => String(item.id) === String(taskId));
     if (!task) return delay(null);
@@ -51,6 +68,8 @@ export const novaApi = {
     return delay({
       rules: mockAutomationRules,
       integrations: mockIntegrations,
+      permissionPolicies: mockPermissionPolicies,
+      savedViews: mockSavedViews,
     });
   },
 };
