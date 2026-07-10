@@ -1,9 +1,12 @@
-import { Bell, Search } from 'lucide-react';
+import { useState } from 'react';
+import { Bell, CircleHelp, Search } from 'lucide-react';
+import { KeyboardShortcutsModal } from '../KeyboardShortcutsModal';
 import { CommandPalette } from '../common/CommandPalette';
 import { useCommandPalette } from '../../hooks/useCommandPalette';
 import { mockProjects, mockTasks, mockUsers } from '../../mockData';
 
 export function Header() {
+  const [showShortcuts, setShowShortcuts] = useState(false);
   const palette = useCommandPalette(mockTasks, mockProjects, mockUsers);
 
   return (
@@ -29,6 +32,13 @@ export function Header() {
           <Bell className="w-6 h-6" />
           <span className="absolute top-1.5 right-1.5 block h-2.5 w-2.5 rounded-full bg-rose-500 ring-2 ring-slate-900 shadow-[0_0_8px_rgba(244,63,94,0.6)]" />
         </button>
+
+        <button
+          onClick={() => setShowShortcuts(true)}
+          className="p-2 text-slate-400 hover:text-white transition-colors rounded-full hover:bg-white/5"
+        >
+          <CircleHelp className="w-6 h-6" />
+        </button>
         
         <div className="flex items-center gap-3 pl-6 border-l border-white/10 cursor-pointer group">
           <div className="flex flex-col items-end hidden md:flex">
@@ -49,6 +59,8 @@ export function Header() {
         onQueryChange={palette.setQuery}
         onClose={palette.closePalette}
       />
+
+      <KeyboardShortcutsModal isOpen={showShortcuts} onClose={() => setShowShortcuts(false)} />
     </header>
   );
 }
