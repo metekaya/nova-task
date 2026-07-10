@@ -7,7 +7,9 @@ import { BrowserRouter as Router, Routes, Route } from 'react-router-dom';
 import { Layout } from './components/layout/Layout';
 import { Dashboard } from './pages/Dashboard';
 import { ActivityPage } from './pages/ActivityPage';
+import { OperationsPage } from './pages/OperationsPage';
 import { ReportsPage } from './pages/ReportsPage';
+import { ReleasesPage } from './pages/ReleasesPage';
 import { RoadmapPage } from './pages/RoadmapPage';
 import { SecurityPage } from './pages/SecurityPage';
 import { SettingsPage } from './pages/SettingsPage';
@@ -23,7 +25,9 @@ export default function App() {
           <Route path="tasks" element={<TasksPage />} />
           <Route path="team" element={<TeamPage />} />
           <Route path="roadmap" element={<RoadmapPage />} />
+          <Route path="releases" element={<ReleasesPage />} />
           <Route path="reports" element={<ReportsPage />} />
+          <Route path="operations" element={<OperationsPage />} />
           <Route path="activity" element={<ActivityPage />} />
           <Route path="security" element={<SecurityPage />} />
           <Route path="settings" element={<SettingsPage />} />

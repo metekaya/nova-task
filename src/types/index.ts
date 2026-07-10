@@ -18,6 +18,13 @@ export type NotificationChannel = 'in-app' | 'email' | 'slack';
 export type NotificationSeverity = 'info' | 'success' | 'warning' | 'critical';
 export type RoadmapItemStatus = 'planned' | 'active' | 'delayed' | 'shipped';
 export type SavedViewKind = 'board' | 'list' | 'report';
+export type ReleaseStatus = 'draft' | 'scheduled' | 'shipping' | 'shipped' | 'rolled-back';
+export type IncidentSeverity = 'sev1' | 'sev2' | 'sev3' | 'sev4';
+export type IncidentStatus = 'investigating' | 'identified' | 'monitoring' | 'resolved';
+export type FeatureFlagType = 'boolean' | 'percentage' | 'variant';
+export type WebhookEventType = 'task.created' | 'task.updated' | 'release.shipped' | 'incident.created' | 'comment.created';
+export type ImportJobStatus = 'queued' | 'validating' | 'importing' | 'completed' | 'failed';
+export type BillingPlan = 'Free' | 'Team' | 'Business' | 'Enterprise';
 
 export type User = {
   id: string;
@@ -177,4 +184,97 @@ export type TaskDraft = {
 export type ValidationIssue = {
   field: keyof TaskDraft;
   message: string;
+};
+
+export type Release = {
+  id: string;
+  name: string;
+  status: ReleaseStatus;
+  projectId: string;
+  ownerId: string;
+  targetDate: string;
+  shippedAt?: string;
+  taskIds: Id[];
+  riskNotes: string[];
+};
+
+export type Incident = {
+  id: string;
+  title: string;
+  severity: IncidentSeverity;
+  status: IncidentStatus;
+  projectId: string;
+  commanderId: string;
+  startedAt: string;
+  resolvedAt?: string;
+  linkedTaskIds: Id[];
+  customerImpact: string;
+};
+
+export type FeatureFlag = {
+  id: string;
+  key: string;
+  name: string;
+  type: FeatureFlagType;
+  enabled: boolean;
+  rollout: number;
+  ownerId: string;
+  projectId: string;
+  description: string;
+  variants?: string[];
+};
+
+export type WebhookEndpoint = {
+  id: string;
+  name: string;
+  url: string;
+  enabled: boolean;
+  secretConfigured: boolean;
+  events: WebhookEventType[];
+  lastDeliveryAt?: string;
+  failureCount: number;
+};
+
+export type ImportJob = {
+  id: string;
+  source: 'CSV' | 'Jira' | 'Linear' | 'GitHub Issues';
+  status: ImportJobStatus;
+  requestedById: string;
+  createdAt: string;
+  processedRows: number;
+  failedRows: number;
+  targetProjectId: string;
+};
+
+export type UsageMetric = {
+  id: string;
+  label: string;
+  used: number;
+  limit: number;
+  unit: string;
+};
+
+export type BillingAccount = {
+  id: string;
+  plan: BillingPlan;
+  seats: number;
+  renewalDate: string;
+  usage: UsageMetric[];
+};
+
+export type AnalyticsSnapshot = {
+  date: string;
+  createdTasks: number;
+  completedTasks: number;
+  reopenedTasks: number;
+  cycleTimeHours: number;
+};
+
+export type Comment = {
+  id: string;
+  taskId: Id;
+  authorId: string;
+  body: string;
+  createdAt: string;
+  mentions: string[];
 };

@@ -1,18 +1,26 @@
 import {
   ActivityEvent,
+  AnalyticsSnapshot,
   AutomationRule,
   Column,
   AuditLogEntry,
+  BillingAccount,
+  Comment,
+  FeatureFlag,
+  ImportJob,
+  Incident,
   Integration,
   Notification,
   NotificationPreference,
   PermissionPolicy,
   Project,
+  Release,
   RoadmapItem,
   SavedView,
   Sprint,
   Task,
   User,
+  WebhookEndpoint,
 } from '../types';
 
 const daysFromNow = (days: number) => new Date(Date.now() + 86400000 * days).toISOString();
@@ -528,5 +536,188 @@ export const mockAuditLog: AuditLogEntry[] = [
     entityId: 'n1',
     summary: 'Sent blocker notification to project leadership.',
     createdAt: daysFromNow(0),
+  },
+];
+
+export const mockReleases: Release[] = [
+  {
+    id: 'rel-2026-07-a',
+    name: 'July Planning Intelligence',
+    status: 'scheduled',
+    projectId: 'p1',
+    ownerId: 'u5',
+    targetDate: daysFromNow(5),
+    taskIds: ['PD-101', 'PD-116', 'PD-123'],
+    riskNotes: ['Command palette needs keyboard regression pass', 'Design token review pending'],
+  },
+  {
+    id: 'rel-auth-hardening',
+    name: 'Authentication Hardening',
+    status: 'shipping',
+    projectId: 'p2',
+    ownerId: 'u2',
+    targetDate: daysFromNow(2),
+    taskIds: ['PR-204', 'PR-211', 'PR-219'],
+    riskNotes: ['Refresh token migration affects mobile sessions'],
+  },
+  {
+    id: 'rel-mobile-beta',
+    name: 'Mobile Companion Beta',
+    status: 'draft',
+    projectId: 'p3',
+    ownerId: 'u3',
+    targetDate: daysFromNow(18),
+    taskIds: ['MC-018'],
+    riskNotes: ['Navigation acceptance blocked by authentication rollout'],
+  },
+];
+
+export const mockIncidents: Incident[] = [
+  {
+    id: 'inc-104',
+    title: 'Metrics refresh jobs timing out',
+    severity: 'sev2',
+    status: 'monitoring',
+    projectId: 'p2',
+    commanderId: 'u2',
+    startedAt: daysFromNow(-2),
+    linkedTaskIds: ['PR-211', 'PR-219'],
+    customerImpact: 'Dashboard metrics can lag by up to 25 minutes for large workspaces.',
+  },
+  {
+    id: 'inc-109',
+    title: 'Mobile preview sessions failing after token rotation',
+    severity: 'sev3',
+    status: 'identified',
+    projectId: 'p3',
+    commanderId: 'u3',
+    startedAt: daysFromNow(-1),
+    linkedTaskIds: ['MC-018', 'PR-204'],
+    customerImpact: 'Internal beta users need to sign in again after every preview refresh.',
+  },
+];
+
+export const mockFeatureFlags: FeatureFlag[] = [
+  {
+    id: 'flag-command-palette',
+    key: 'command_palette_v2',
+    name: 'Command palette v2',
+    type: 'percentage',
+    enabled: true,
+    rollout: 35,
+    ownerId: 'u1',
+    projectId: 'p1',
+    description: 'New keyboard-first command palette with task, person, and project search.',
+  },
+  {
+    id: 'flag-risk-panel',
+    key: 'release_risk_panel',
+    name: 'Release risk panel',
+    type: 'boolean',
+    enabled: true,
+    rollout: 100,
+    ownerId: 'u5',
+    projectId: 'p2',
+    description: 'Shows release readiness based on blockers, incidents, and overdue tasks.',
+  },
+  {
+    id: 'flag-mobile-shell',
+    key: 'mobile_companion_shell',
+    name: 'Mobile companion shell',
+    type: 'variant',
+    enabled: false,
+    rollout: 0,
+    ownerId: 'u3',
+    projectId: 'p3',
+    description: 'Experimental navigation shell for mobile beta.',
+    variants: ['compact', 'timeline-first', 'board-first'],
+  },
+];
+
+export const mockWebhookEndpoints: WebhookEndpoint[] = [
+  {
+    id: 'wh-clickup',
+    name: 'ClickUp task sync',
+    url: 'https://hooks.example.test/clickup',
+    enabled: true,
+    secretConfigured: true,
+    events: ['task.created', 'task.updated', 'comment.created'],
+    lastDeliveryAt: daysFromNow(0),
+    failureCount: 0,
+  },
+  {
+    id: 'wh-release',
+    name: 'Release broadcast',
+    url: 'https://hooks.example.test/releases',
+    enabled: true,
+    secretConfigured: true,
+    events: ['release.shipped', 'incident.created'],
+    lastDeliveryAt: daysFromNow(-1),
+    failureCount: 1,
+  },
+];
+
+export const mockImportJobs: ImportJob[] = [
+  {
+    id: 'import-731',
+    source: 'Jira',
+    status: 'completed',
+    requestedById: 'u5',
+    createdAt: daysFromNow(-5),
+    processedRows: 138,
+    failedRows: 4,
+    targetProjectId: 'p2',
+  },
+  {
+    id: 'import-742',
+    source: 'CSV',
+    status: 'validating',
+    requestedById: 'u1',
+    createdAt: daysFromNow(0),
+    processedRows: 24,
+    failedRows: 2,
+    targetProjectId: 'p1',
+  },
+];
+
+export const mockBillingAccount: BillingAccount = {
+  id: 'billing-main',
+  plan: 'Business',
+  seats: 18,
+  renewalDate: daysFromNow(32),
+  usage: [
+    { id: 'usage-tasks', label: 'Tasks', used: 1284, limit: 5000, unit: 'items' },
+    { id: 'usage-automations', label: 'Automation runs', used: 8342, limit: 12000, unit: 'runs' },
+    { id: 'usage-storage', label: 'Attachments', used: 74, limit: 250, unit: 'GB' },
+    { id: 'usage-webhooks', label: 'Webhook deliveries', used: 4219, limit: 10000, unit: 'events' },
+  ],
+};
+
+export const mockAnalyticsSnapshots: AnalyticsSnapshot[] = [
+  { date: daysFromNow(-6), createdTasks: 18, completedTasks: 9, reopenedTasks: 2, cycleTimeHours: 44 },
+  { date: daysFromNow(-5), createdTasks: 12, completedTasks: 11, reopenedTasks: 1, cycleTimeHours: 39 },
+  { date: daysFromNow(-4), createdTasks: 21, completedTasks: 14, reopenedTasks: 3, cycleTimeHours: 52 },
+  { date: daysFromNow(-3), createdTasks: 9, completedTasks: 13, reopenedTasks: 0, cycleTimeHours: 35 },
+  { date: daysFromNow(-2), createdTasks: 16, completedTasks: 10, reopenedTasks: 2, cycleTimeHours: 48 },
+  { date: daysFromNow(-1), createdTasks: 14, completedTasks: 17, reopenedTasks: 1, cycleTimeHours: 31 },
+  { date: daysFromNow(0), createdTasks: 11, completedTasks: 8, reopenedTasks: 1, cycleTimeHours: 42 },
+];
+
+export const mockComments: Comment[] = [
+  {
+    id: 'comment-1',
+    taskId: 'PR-204',
+    authorId: 'u2',
+    body: 'Token rotation migration plan is ready. Need mobile acceptance before release approval.',
+    createdAt: daysFromNow(-1),
+    mentions: ['u3', 'u5'],
+  },
+  {
+    id: 'comment-2',
+    taskId: 'PD-116',
+    authorId: 'u1',
+    body: 'Command palette prototype now searches task IDs, project keys, and assignee names.',
+    createdAt: daysFromNow(0),
+    mentions: ['u3'],
   },
 ];

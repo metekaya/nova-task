@@ -1,5 +1,5 @@
 import { cn } from '../../lib/utils';
-import { Home, CheckSquare, Users, Settings, LogOut, Hexagon, BarChart3, Map, BellRing, Shield } from 'lucide-react';
+import { Home, CheckSquare, Users, Settings, LogOut, Hexagon, BarChart3, Map, BellRing, Shield, Rocket, Activity } from 'lucide-react';
 import { NavLink } from 'react-router-dom';
 
 const navItems = [
@@ -7,7 +7,9 @@ const navItems = [
   { icon: CheckSquare, label: 'Tasks', path: '/tasks' },
   { icon: Users, label: 'Team', path: '/team' },
   { icon: Map, label: 'Roadmap', path: '/roadmap' },
+  { icon: Rocket, label: 'Releases', path: '/releases' },
   { icon: BarChart3, label: 'Reports', path: '/reports' },
+  { icon: Activity, label: 'Operations', path: '/operations' },
   { icon: BellRing, label: 'Activity', path: '/activity' },
 ];
 

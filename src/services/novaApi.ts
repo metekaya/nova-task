@@ -1,12 +1,19 @@
 import {
   mockActivity,
+  mockAnalyticsSnapshots,
   mockAuditLog,
   mockAutomationRules,
+  mockBillingAccount,
   mockColumns,
+  mockComments,
+  mockFeatureFlags,
+  mockImportJobs,
+  mockIncidents,
   mockIntegrations,
   mockNotifications,
   mockPermissionPolicies,
   mockProjects,
+  mockReleases,
   mockRoadmapItems,
   mockSavedViews,
   mockSprints,
@@ -52,6 +59,30 @@ export const novaApi = {
 
   async listRoadmap() {
     return delay(mockRoadmapItems);
+  },
+
+  async listReleases() {
+    return delay(mockReleases);
+  },
+
+  async listIncidents() {
+    return delay(mockIncidents);
+  },
+
+  async listFeatureFlags() {
+    return delay(mockFeatureFlags);
+  },
+
+  async listComments(taskId?: string | number) {
+    return delay(taskId ? mockComments.filter((comment) => String(comment.taskId) === String(taskId)) : mockComments);
+  },
+
+  async listOperations() {
+    return delay({
+      billingAccount: mockBillingAccount,
+      analyticsSnapshots: mockAnalyticsSnapshots,
+      importJobs: mockImportJobs,
+    });
   },
 
   async listAuditLog() {
