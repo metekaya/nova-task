@@ -1,5 +1,6 @@
 import { calculateReleaseReadiness, getReleaseOwner, getReleaseProject, summarizeReleaseGate } from '../../domain/releases';
 import { Incident, Project, Release, Task, User } from '../../types';
+import { cn } from '../../lib/utils';
 
 type ReleaseTableProps = {
   releases: Release[];
@@ -8,6 +9,12 @@ type ReleaseTableProps = {
   projects: Project[];
   incidents: Incident[];
 };
+
+function readinessTone(readiness: number) {
+  if (readiness >= 80) return 'bg-emerald-400';
+  if (readiness >= 55) return 'bg-amber-400';
+  return 'bg-rose-500';
+}
 
 export function ReleaseTable({ releases, tasks, users, projects, incidents }: ReleaseTableProps) {
   return (
@@ -34,7 +41,7 @@ export function ReleaseTable({ releases, tasks, users, projects, incidents }: Re
                   <span>{readiness}%</span>
                 </div>
                 <div className="h-2 overflow-hidden rounded-full bg-white/10">
-                  <div className="h-full rounded-full bg-[#2DD4BF]" style={{ width: `${readiness}%` }} />
+                  <div className={cn('h-full rounded-full', readinessTone(readiness))} style={{ width: `${readiness}%` }} />
                 </div>
               </div>
               <span className="rounded-full bg-white/5 px-3 py-2 text-center text-xs font-semibold text-slate-300">
