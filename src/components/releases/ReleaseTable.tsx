@@ -34,7 +34,7 @@ export function ReleaseTable({ releases, tasks, users, projects, incidents }: Re
                   <span>{readiness}%</span>
                 </div>
                 <div className="h-2 overflow-hidden rounded-full bg-white/10">
-                  <div className="h-full rounded-full bg-[#2DD4BF]" style={{ width: `${readiness}%` }} />
+                  <div className="h-full rounded-full" style={{ width: `${readiness}%`, backgroundColor: readiness >= 80 ? '#22C55E' : readiness >= 55 ? '#F59E0B' : '#DC2626' }} />
                 </div>
               </div>
               <span className="rounded-full bg-white/5 px-3 py-2 text-center text-xs font-semibold text-slate-300">
