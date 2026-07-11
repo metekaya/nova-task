@@ -1,4 +1,4 @@
-import { calculateReleaseReadiness, getReleaseOwner, getReleaseProject, summarizeReleaseGate } from '../../domain/releases';
+import { calculateReleaseReadiness, getReleaseOwner, getReleaseProject, getReleaseReadinessSignals, summarizeReleaseGate } from '../../domain/releases';
 import { Incident, Project, Release, Task, User } from '../../types';
 
 type ReleaseTableProps = {
@@ -40,6 +40,24 @@ export function ReleaseTable({ releases, tasks, users, projects, incidents }: Re
               <span className="rounded-full bg-white/5 px-3 py-2 text-center text-xs font-semibold text-slate-300">
                 {summarizeReleaseGate(readiness)}
               </span>
+              {(() => {
+                const signals = getReleaseReadinessSignals(release, tasks, incidents);
+                const toneClasses = {
+                  good: 'text-[#2DD4BF]',
+                  warning: 'text-amber-300',
+                  danger: 'text-rose-300',
+                } as const;
+                return (
+                  <div className="col-span-full mt-3 space-y-2">
+                    {signals.map((signal) => (
+                      <div key={signal.label} className="flex items-center justify-between rounded-xl bg-white/5 px-3 py-2 text-xs">
+                        <span className="text-slate-400">{signal.label}</span>
+                        <span className={toneClasses[signal.severity]}>{signal.detail}</span>
+                      </div>
+                    ))}
+                  </div>
+                );
+              })()}
             </div>
           );
         })}
