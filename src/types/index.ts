@@ -190,6 +190,7 @@ export type Release = {
   id: string;
   name: string;
   status: ReleaseStatus;
+  priority: 'low' | 'medium' | 'high';
   projectId: string;
   ownerId: string;
   targetDate: string;

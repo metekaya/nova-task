@@ -22,11 +22,22 @@ export function ReleaseTable({ releases, tasks, users, projects, incidents }: Re
           const owner = getReleaseOwner(release, users);
           const project = getReleaseProject(release, projects);
           return (
-            <div key={release.id} className="grid gap-4 p-5 lg:grid-cols-[minmax(0,1fr)_180px_160px] lg:items-center">
+            <div key={release.id} className="grid gap-4 p-5 lg:grid-cols-[minmax(0,1fr)_100px_180px_160px] lg:items-center">
               <div>
                 <p className="text-xs uppercase tracking-[0.2em] text-slate-500">{project?.key} · {release.status}</p>
                 <h3 className="mt-2 font-medium text-white">{release.name}</h3>
                 <p className="mt-1 text-sm text-slate-500">Owner: {owner?.name ?? 'Unassigned'}</p>
+              </div>
+              <div>
+                <span className={`inline-block rounded-full px-3 py-2 text-center text-xs uppercase tracking-[0.2em] font-semibold ${
+                  release.priority === 'high'
+                    ? 'bg-red-500/10 text-red-400'
+                    : release.priority === 'medium'
+                      ? 'bg-amber-500/10 text-amber-400'
+                      : 'bg-emerald-500/10 text-emerald-400'
+                }`}>
+                  {release.priority}
+                </span>
               </div>
               <div>
                 <div className="mb-2 flex justify-between text-xs text-slate-500">
