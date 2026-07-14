@@ -18,6 +18,7 @@ export type NotificationChannel = 'in-app' | 'email' | 'slack';
 export type NotificationSeverity = 'info' | 'success' | 'warning' | 'critical';
 export type RoadmapItemStatus = 'planned' | 'active' | 'delayed' | 'shipped';
 export type SavedViewKind = 'board' | 'list' | 'report';
+export type ReleasePriority = 'low' | 'medium' | 'high';
 export type ReleaseStatus = 'draft' | 'scheduled' | 'shipping' | 'shipped' | 'rolled-back';
 export type IncidentSeverity = 'sev1' | 'sev2' | 'sev3' | 'sev4';
 export type IncidentStatus = 'investigating' | 'identified' | 'monitoring' | 'resolved';
@@ -190,6 +191,7 @@ export type Release = {
   id: string;
   name: string;
   status: ReleaseStatus;
+  priority: ReleasePriority;
   projectId: string;
   ownerId: string;
   targetDate: string;
