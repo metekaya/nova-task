@@ -1,5 +1,12 @@
 import { calculateReleaseReadiness, getReleaseOwner, getReleaseProject, summarizeReleaseGate } from '../../domain/releases';
-import { Incident, Project, Release, Task, User } from '../../types';
+import { Badge } from '../common/Badge';
+import { Incident, Project, Release, ReleasePriority, Task, User } from '../../types';
+
+const priorityTone: Record<ReleasePriority, 'neutral' | 'amber' | 'rose'> = {
+  low: 'neutral',
+  medium: 'amber',
+  high: 'rose',
+};
 
 type ReleaseTableProps = {
   releases: Release[];
@@ -27,6 +34,7 @@ export function ReleaseTable({ releases, tasks, users, projects, incidents }: Re
                 <p className="text-xs uppercase tracking-[0.2em] text-slate-500">{project?.key} · {release.status}</p>
                 <h3 className="mt-2 font-medium text-white">{release.name}</h3>
                 <p className="mt-1 text-sm text-slate-500">Owner: {owner?.name ?? 'Unassigned'}</p>
+                <Badge tone={priorityTone[release.priority]}>{release.priority}</Badge>
               </div>
               <div>
                 <div className="mb-2 flex justify-between text-xs text-slate-500">
