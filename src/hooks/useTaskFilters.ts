@@ -13,8 +13,14 @@ const initialFilters: TaskFilters = {
 
 export function useTaskFilters(tasks: Task[]) {
   const [filters, setFilters] = useState<TaskFilters>(initialFilters);
+  const [searchTerm, setSearchTerm] = useState('');
 
-  const filteredTasks = useMemo(() => filterTasks(tasks, filters), [tasks, filters]);
+  const filteredTasks = useMemo(() => {
+    const filtered = filterTasks(tasks, filters);
+    const term = searchTerm.trim().toLowerCase();
+    if (!term) return filtered;
+    return filtered.filter((task) => task.title.toLowerCase().includes(term));
+  }, [tasks, filters, searchTerm]);
 
   function setQuery(query: string) {
     setFilters((current) => ({ ...current, query }));
@@ -40,6 +46,8 @@ export function useTaskFilters(tasks: Task[]) {
   return {
     filters,
     filteredTasks,
+    searchTerm,
+    setSearchTerm,
     setFilters,
     setQuery,
     togglePriority,
