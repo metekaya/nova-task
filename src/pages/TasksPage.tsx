@@ -14,6 +14,8 @@ export function TasksPage() {
   const {
     filters,
     filteredTasks,
+    searchTerm,
+    setSearchTerm,
     setQuery,
     togglePriority,
     toggleBlockedOnly,
@@ -35,6 +37,15 @@ export function TasksPage() {
         title="Task list and triage"
         description="Inspect filtered work, blockers, due dates, and recent activity without leaving the planning surface."
       />
+
+      <div className="glass-panel mb-6 rounded-2xl p-4">
+        <input
+          value={searchTerm}
+          onChange={(e) => setSearchTerm(e.target.value)}
+          className="w-full rounded-xl border border-white/10 bg-white/5 py-3 pl-4 pr-4 text-sm text-white outline-none transition placeholder:text-slate-500 focus:border-[#8B5CF6]/60"
+          placeholder="Search tasks by title..."
+        />
+      </div>
 
       <TaskFilters
         query={filters.query}
