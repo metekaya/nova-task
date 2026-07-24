@@ -1,4 +1,4 @@
-import { isAfter, isBefore, addDays } from 'date-fns';
+import { addHours, isAfter, isBefore, addDays } from 'date-fns';
 import { Project, Sprint, Task, TaskFilters, User } from '../types';
 
 export function groupTasksByColumn(tasks: Task[], columnIds: Array<string | number>) {
@@ -35,6 +35,18 @@ export function getTasksForSprint(tasks: Task[], sprintId: string) {
 
 export function getOverdueTasks(tasks: Task[], now = new Date()) {
   return tasks.filter((task) => task.dueDate && isBefore(new Date(task.dueDate), now) && task.status !== 'done');
+}
+
+export function getUrgencyBadge(task: Task, now = new Date()) {
+  if (!task.dueDate || task.status === 'done') return null;
+  const dueDate = new Date(task.dueDate);
+  if (isBefore(dueDate, now)) {
+    return { label: 'Overdue', tone: 'rose' as const };
+  }
+  if (isAfter(dueDate, now) && isBefore(dueDate, addHours(now, 24))) {
+    return { label: 'Due today', tone: 'amber' as const };
+  }
+  return null;
 }
 
 export function getUpcomingTasks(tasks: Task[], now = new Date()) {
